@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYPZEX - Universe Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #2d004d 0%, #120024 50%, #05000a 100%);
+            overflow: hidden;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* المجرة والنجوم */
+        .galaxy-stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(#ffffff, rgba(255,255,255,.15) 1.5px, transparent 30px),
+                radial-gradient(#ff007f, rgba(255, 0, 127, 0.2) 2px, transparent 40px);
+            background-size: 300px 300px, 400px 400px;
+            animation: galaxyRotate 120s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes galaxyRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* العناصر الفضائية الكرتونية */
+        .space-element { position: absolute; color: #fff; z-index: 3; }
+        .sat-1 { top: 15%; left: 10%; color: #ff007f; animation: floatObj 7s ease-in-out infinite; font-size: 1.5rem; }
+        .sat-2 { top: 25%; right: 12%; color: #b5179e; animation: floatObj 9s ease-in-out infinite 1s; font-size: 1.8rem; }
+        .sat-3 { bottom: 20%; right: 20%; color: #7209b7; animation: floatObj 6s ease-in-out infinite 2s; font-size: 1.4rem; }
+        .roc-1 { top: 10%; right: 25%; color: #fff; transform: rotate(135deg); animation: rocketFly1 20s linear infinite; font-size: 1.7rem; }
+        .roc-2 { bottom: 25%; left: 30%; color: #ff007f; transform: rotate(-45deg); animation: rocketFly2 25s linear infinite; font-size: 1.5rem; }
+
+        @keyframes floatObj { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(15deg); } }
+        @keyframes rocketFly1 { 0% { right: -100px; top: 10%; } 100% { right: 110%; top: 60%; } }
+        @keyframes rocketFly2 { 0% { left: -100px; bottom: -50px; } 100% { left: 110%; bottom: 110%; } }
+
+        /* الواجهة الرئيسية */
+        .main-hub { text-align: center; z-index: 10; }
+        .main-hub h1 {
+            font-size: 5rem;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+            letter-spacing: 8px;
+        }
+        .main-hub p {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-top: 15px;
+            letter-spacing: 4px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galaxy-stars"></div>
+    <div class="space-element sat-1"><i class="fas fa-satellite"></i></div>
+    <div class="space-element sat-2"><i class="fas fa-satellite-dish"></i></div>
+    <div class="space-element sat-3"><i class="fas fa-satellite"></i></div>
+    <div class="space-element roc-1"><i class="fas fa-rocket"></i></div>
+    <div class="space-element roc-2"><i class="fas fa-rocket"></i></div>
+
+    <div class="main-hub">
+        <h1>CYPZEX</h1>
+        <p>Welcome to our world</p>
+    </div>
+
+</body>
+</html>
